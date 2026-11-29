@@ -90,7 +90,7 @@ function linea([k, v]) {
 const R = JSON.parse(fs.readFileSync(path.join(AQUI, 'retrato.json'), 'utf8'));
 const ASCII = { dark: R.oscuro, light: R.claro }, ascii = R.oscuro;
 const filaArte = f => f.map(c => c ? `<tspan fill="${c[1]}">${esc(c[0])}</tspan>` : ' ').join('').replace(/(?: )+$/, '');
-const T = 14, PASO = 17, TA = 8, PASO_A = 9.8, X_INFO = 420, alto = Math.max(ascii.length * PASO_A, L.length * PASO) + 30, ancho = X_INFO + ANCHO * 8.45 + 20;
+const T = 14, PASO = 17, TA = 6, PASO_A = 7.2, X_INFO = 395, alto = Math.max(ascii.length * PASO_A, L.length * PASO) + 30, ancho = X_INFO + ANCHO * 8.45 + 20;
 const COLORES = {
   dark: { fondo: '#161b22', texto: '#c9d1d9', key: '#ffa657', value: '#a5d6ff', cc: '#616e7f', borde: '#30363d' },
   light: { fondo: '#f6f8fa', texto: '#24292f', key: '#953800', value: '#0a3069', cc: '#c2cfde', borde: '#d0d7de' },
