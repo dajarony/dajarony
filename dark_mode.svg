@@ -98,6 +98,7 @@ text,tspan{white-space:pre}
 <tspan x="395" y="399"></tspan>
 <tspan x="395" y="416">- GitHub Stats ———————————————————————————————————————————</tspan>
 <tspan x="395" y="433">. <tspan class="key">Repos: </tspan><tspan class="cc">.</tspan> <tspan class="value">30 {Contributed: 0}</tspan> | <tspan class="key">Stars: </tspan><tspan class="cc">..................</tspan> <tspan class="value">0</tspan></tspan>
-<tspan x="395" y="450">. <tspan class="key">Commits: </tspan><tspan class="cc">............</tspan> <tspan class="value">478</tspan> | <tspan class="key">Followers: </tspan><tspan class="cc">..............</tspan> <tspan class="value">3</tspan></tspan>
+<tspan x="395" y="450">. <tspan class="key">Commits: </tspan><tspan class="cc">............</tspan> <tspan class="value">479</tspan> | <tspan class="key">Followers: </tspan><tspan class="cc">..............</tspan> <tspan class="value">3</tspan></tspan>
+<tspan x="395" y="467">. <tspan class="key">Merged PRs: </tspan><tspan class="cc">.........</tspan> <tspan class="value">122</tspan> | <tspan class="key">Last year: </tspan><tspan class="cc">............</tspan> <tspan class="value">533</tspan></tspan>
 </text>
 </svg>
