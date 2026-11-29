@@ -10,17 +10,23 @@ const USUARIO = 'dajarony', ANCHO = 58;
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
 if (!token) throw new Error('Set GITHUB_TOKEN');
 
-async function gql(query, variables = {}) {
-  const r = await fetch('https://api.github.com/graphql', { method: 'POST',
-    headers: { Authorization: 'bearer ' + token, 'Content-Type': 'application/json', 'User-Agent': 'profile-card' },
-    body: JSON.stringify({ query, variables }) });
-  const j = await r.json(); if (j.errors) throw new Error(JSON.stringify(j.errors)); return j.data;
+// GitHub's GraphQL endpoint sometimes answers 502/504 with an HTML page: retry those with backoff.
+async function gql(query, variables = {}, intentos = 4) {
+  for (let i = 1; ; i++) {
+    const r = await fetch('https://api.github.com/graphql', { method: 'POST',
+      headers: { Authorization: 'bearer ' + token, 'Content-Type': 'application/json', 'User-Agent': 'profile-card' },
+      body: JSON.stringify({ query, variables }) });
+    if (r.status >= 500 && i < intentos) { await new Promise(ok => setTimeout(ok, 2000 * i)); continue; }
+    if (!r.ok) throw new Error(`GitHub GraphQL ${r.status}`);
+    const j = await r.json(); if (j.errors) throw new Error(JSON.stringify(j.errors)); return j.data;
+  }
 }
 
 const base = await gql(`query($l:String!){user(login:$l){createdAt followers{totalCount}
   repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100){totalCount nodes{stargazerCount}}
   repositoriesContributedTo(first:1,contributionTypes:[COMMIT,PULL_REQUEST,REPOSITORY]){totalCount}
-  contributionsCollection{contributionYears}}}`, { l: USUARIO });
+  pullRequests(states:MERGED){totalCount}
+  contributionsCollection{contributionYears contributionCalendar{totalContributions}}}}`, { l: USUARIO });
 const u = base.user;
 let commits = 0;
 for (const y of u.contributionsCollection.contributionYears) {
@@ -66,21 +72,22 @@ const L = [
   ['Web', 'neurorecallstudy.com'],
   [],
   ['seccion', 'GitHub Stats'],
-  ['stats1'], ['stats2'],
+  ['stats', 'Repos', `${u.repositories.totalCount} {Contributed: ${u.repositoriesContributedTo.totalCount}}`, 'Stars', fmt(stars)],
+  ['stats', 'Commits', fmt(commits), 'Followers', fmt(u.followers.totalCount)],
+  ['stats', 'Merged PRs', fmt(u.pullRequests.totalCount), 'Last year', fmt(u.contributionsCollection.contributionCalendar.totalContributions)],
 ];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const puntos = n => ' ' + '.'.repeat(Math.max(1, n)) + ' ';
-function linea([k, v]) {
+function linea(l) {
+  const [k, v] = l;
   if (!k) return '';
   if (k === 'titulo') return `<tspan class="key">${esc(v)}</tspan> ${'—'.repeat(ANCHO - v.length - 1)}`;
   if (k === 'seccion') return `- ${esc(v)} ${'—'.repeat(ANCHO - v.length - 3)}`;
-  if (k === 'stats1') { const a = `Repos: `, b = `${u.repositories.totalCount} {Contributed: ${u.repositoriesContributedTo.totalCount}}`, c = 'Stars: ', d = fmt(stars);
+  if (k === 'stats') { // two key/value pairs on one line: «. Key: .... value | Key: .... value»
+    const [, ka, b, kc, d] = l, a = ka + ': ', c = kc + ': ';
     const izq = 28, pa = izq - a.length - b.length - 4;
-    return `. <tspan class="key">${a}</tspan><tspan class="cc">${'.'.repeat(Math.max(1, pa))}</tspan> <tspan class="value">${b}</tspan> | <tspan class="key">${c}</tspan><tspan class="cc">${'.'.repeat(ANCHO - izq - 3 - c.length - d.length - 1)}</tspan> <tspan class="value">${d}</tspan>`; }
-  if (k === 'stats2') { const a = 'Commits: ', b = fmt(commits), c = 'Followers: ', d = fmt(u.followers.totalCount);
-    const izq = 28, pa = izq - a.length - b.length - 4;
-    return `. <tspan class="key">${a}</tspan><tspan class="cc">${'.'.repeat(Math.max(1, pa))}</tspan> <tspan class="value">${b}</tspan> | <tspan class="key">${c}</tspan><tspan class="cc">${'.'.repeat(ANCHO - izq - 3 - c.length - d.length - 1)}</tspan> <tspan class="value">${d}</tspan>`; }
+    return `. <tspan class="key">${a}</tspan><tspan class="cc">${'.'.repeat(Math.max(1, pa))}</tspan> <tspan class="value">${esc(b)}</tspan> | <tspan class="key">${c}</tspan><tspan class="cc">${'.'.repeat(Math.max(1, ANCHO - izq - 3 - c.length - d.length - 1))}</tspan> <tspan class="value">${d}</tspan>`; }
   const n = ANCHO - 2 - k.length - 1 - v.length - 2;
   return `. <tspan class="key">${esc(k)}</tspan>:<tspan class="cc">${puntos(n)}</tspan><tspan class="value">${esc(v)}</tspan>`;
 }
