@@ -102,15 +102,20 @@ const COLORES = {
   dark: { fondo: '#161b22', texto: '#c9d1d9', key: '#ffa657', value: '#a5d6ff', cc: '#616e7f', borde: '#30363d' },
   light: { fondo: '#f6f8fa', texto: '#24292f', key: '#953800', value: '#0a3069', cc: '#c2cfde', borde: '#d0d7de' },
 };
+// What a screen reader announces: the panel as plain sentences, not 6,000 portrait characters.
+const resumen = L.filter(l => l.length && l[0] !== 'titulo').map(l =>
+  l[0] === 'seccion' ? `${l[1]}:` : l[0] === 'stats' ? `${l[1]}: ${l[2]}. ${l[3]}: ${l[4]}.` : `${l[0].replace(/\./g, ' ')}: ${l[1]}.`).join(' ');
 for (const [modo, c] of Object.entries(COLORES)) {
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Courier New',monospace" width="${Math.round(ancho)}px" height="${alto}px" font-size="${T}px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Courier New',monospace" width="${Math.round(ancho)}px" height="${alto}px" font-size="${T}px" role="img" aria-labelledby="titulo resumen">
+<title id="titulo">${USUARIO} on GitHub: ASCII portrait and profile summary</title>
+<desc id="resumen">${esc(resumen)}</desc>
 <style>
 .key{fill:${c.key}}.value{fill:${c.value}}.cc{fill:${c.cc}}
 text,tspan{white-space:pre}
 </style>
 <rect width="${Math.round(ancho)}px" height="${alto}px" fill="${c.fondo}" rx="15" stroke="${c.borde}"/>
-<text x="15" y="25" fill="${c.texto}" class="ascii" font-size="${TA}px" font-weight="bold" xml:space="preserve">
+<text x="15" y="25" fill="${c.texto}" class="ascii" aria-hidden="true" font-size="${TA}px" font-weight="bold" xml:space="preserve">
 ${ASCII[modo].map((f, i) => `<tspan x="15" y="${(26 + i * PASO_A).toFixed(1)}">${filaArte(f)}</tspan>`).join('\n')}
 </text>
 <text x="${X_INFO}" y="25" fill="${c.texto}" xml:space="preserve">
