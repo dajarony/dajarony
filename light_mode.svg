@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Courier New',monospace" width="905px" height="498px" font-size="14px" role="img" aria-labelledby="titulo resumen">
 <title id="titulo">dajarony on GitHub: ASCII portrait and profile summary</title>
-<desc id="resumen">OS: Windows 11, Android, Linux. Uptime: 6 years, 10 months, 22 days. Host: Backend Developer · open to work. Kernel: Python · FastAPI · PostgreSQL. IDE: VS Code, Claude Code, Codex. Languages Programming: Python, TypeScript, JavaScript, Dart. Languages Data: SQL, Redis, JSON, YAML. Languages Real: Spanish, English. Focus Backend: APIs, contracts, testing. Focus Automation: Android + MCP, PLC, CI/CD. Projects: Comandero: Restaurant POS · React + FastAPI. Android MCP Harness: Agents that drive Android. NeuroRecall: neurorecallstudy.com. Contact: GitHub: github.com/dajarony. Web: neurorecallstudy.com. GitHub Stats: Repos: 30 {Contributed: 0}. Stars: 0. Commits: 498. Followers: 3. Merged PRs: 45. Last year: 556.</desc>
+<desc id="resumen">OS: Windows 11, Android, Linux. Uptime: 6 years, 10 months, 23 days. Host: Backend Developer · open to work. Kernel: Python · FastAPI · PostgreSQL. IDE: VS Code, Claude Code, Codex. Languages Programming: Python, TypeScript, JavaScript, Dart. Languages Data: SQL, Redis, JSON, YAML. Languages Real: Spanish, English. Focus Backend: APIs, contracts, testing. Focus Automation: Android + MCP, PLC, CI/CD. Projects: Comandero: Restaurant POS · React + FastAPI. Android MCP Harness: Agents that drive Android. NeuroRecall: neurorecallstudy.com. Contact: GitHub: github.com/dajarony. Web: neurorecallstudy.com. GitHub Stats: Repos: 30 {Contributed: 0}. Stars: 0. Commits: 498. Followers: 3. Merged PRs: 45. Last year: 556.</desc>
 <style>
 .key{fill:#953800}.value{fill:#0a3069}.cc{fill:#c2cfde}
 text,tspan{white-space:pre}
@@ -77,7 +77,7 @@ text,tspan{white-space:pre}
 <text x="395" y="25" fill="#24292f" xml:space="preserve">
 <tspan x="395" y="25"><tspan class="key">dajarony@github</tspan> ——————————————————————————————————————————</tspan>
 <tspan x="395" y="42">. <tspan class="key">OS</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">Windows 11, Android, Linux</tspan></tspan>
-<tspan x="395" y="59">. <tspan class="key">Uptime</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">6 years, 10 months, 22 days</tspan></tspan>
+<tspan x="395" y="59">. <tspan class="key">Uptime</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">6 years, 10 months, 23 days</tspan></tspan>
 <tspan x="395" y="76">. <tspan class="key">Host</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">Backend Developer · open to work</tspan></tspan>
 <tspan x="395" y="93">. <tspan class="key">Kernel</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Python · FastAPI · PostgreSQL</tspan></tspan>
 <tspan x="395" y="110">. <tspan class="key">IDE</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">VS Code, Claude Code, Codex</tspan></tspan>
